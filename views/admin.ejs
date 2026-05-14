@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+
+    <nav class="bg-blue-600 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <a href="/admin" class="text-white text-xl font-bold">
+                        Edemy Admin
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/admin" class="text-white bg-blue-800 px-3 py-2 rounded-md text-sm font-medium">
+                        Dashboard
+                    </a>
+                    <a href="/admin/users"
+                        class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium">
+                        Users
+                    </a>
+                    <a href="/admin/courses"
+                        class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium">
+                        Courses
+                    </a>
+                    <a href="/admin/quizzes"
+                        class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium">
+                        Quizzes
+                    </a>
+                    <form action="/admin/logout" method="POST" class="inline">
+                        <button type="submit"
+                            class="text-white hover:text-red-200 px-3 py-2 rounded-md text-sm font-medium border border-white/20 hover:border-red-300 transition-colors">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <main class="max-w-7xl mx-auto py-6 px-4">
+        <div class="space-y-6">
+
+            <div class="bg-blue-600 rounded-lg shadow-lg p-8 text-white">
+                <h1 class="text-3xl font-bold mb-2">Admin Dashboard</h1>
+                <p>Welcome to the Edemy E-Learning Platform Admin Panel</p>
+            </div>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-medium text-gray-900">Total Users</h3>
+                    <p class="text-2xl font-bold text-blue-600">
+                        <%= stats.totalUsers %>
+                    </p>
+                    <p class="text-xs text-gray-500 mt-1">Students & Instructors</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-medium text-gray-900">Total Courses</h3>
+                    <p class="text-2xl font-bold text-green-600">
+                        <%= stats.totalCourses %>
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-medium text-gray-900">Active Users</h3>
+                    <p class="text-2xl font-bold text-blue-600">
+                        <%= stats.activeUsers %>
+                    </p>
+                </div>
+
+               
+            </div>
+
+
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <a href="/admin/users"
+                        class="flex items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                        <div>
+                            <h3 class="font-medium text-gray-900">Manage Users</h3>
+                            <p class="text-sm text-gray-500">View all users</p>
+                        </div>
+                    </a>
+
+                    <a href="/admin/courses"
+                        class="flex items-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                        <div>
+                            <h3 class="font-medium text-gray-900">Manage Courses</h3>
+                            <p class="text-sm text-gray-500">View all courses</p>
+                        </div>
+                    </a>
+
+                    <a href="/admin/quizzes"
+                        class="flex items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                        <div>
+                            <h3 class="font-medium text-gray-900">Manage Quizzes</h3>
+                            <p class="text-sm text-gray-500">Create and manage quizzes</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
